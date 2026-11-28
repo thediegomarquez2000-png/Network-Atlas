@@ -28,6 +28,9 @@
 <!--@include styles/boot.css-->
 </style>
 <style>
+<!--@include styles/drill.css-->
+</style>
+<style>
 <!--@include styles/night.css-->
 </style>
 </head>
@@ -46,6 +49,7 @@
       <button class="nav-btn" data-view="dictionary"><span class="nav-icon">▤</span><span>Network dictionary</span></button>
       <button class="nav-btn" data-view="flashcards"><span class="nav-icon">◈</span><span>Vocab flashcards</span></button>
       <button class="nav-btn" data-view="match"><span class="nav-icon">⇄</span><span>Definition match</span></button>
+      <button class="nav-btn" data-view="drill"><span class="nav-icon">⚡</span><span>Daily drill</span></button>
       <button class="nav-btn" data-view="final"><span class="nav-icon">🎓</span><span>Final CCNA exam</span></button>
       <button class="nav-btn" data-view="comeback"><span class="nav-icon">↺</span><span>Come-back checks</span><b class="nav-badge" id="due-badge" hidden></b></button>
       <button class="nav-btn" data-view="recap"><span class="nav-icon">↻</span><span>Recap quizzes</span></button>
@@ -70,10 +74,10 @@
       <div class="top-actions"><button class="say-page" id="say-page" aria-label="Read this page out loud">🔊 <span>Read page</span></button><button class="search-trigger" id="search-trigger"><span>⌕</span> <span>Search 158 concepts</span> <kbd>/</kbd></button><div class="header-separator"></div><div class="user-avatar">NA</div></div>
     </header>
     <main id="main" class="main" tabindex="-1"></main>
-    <footer class="footer"><span>NETWORK ATLAS <strong>v0.8</strong> · Browser-local progress · Not affiliated with Cisco</span><span>Built for deep learning, one concept at a time.</span></footer>
+    <footer class="footer"><span>NETWORK ATLAS <strong>v0.9</strong> · Browser-local progress · Not affiliated with Cisco</span><span>Built for deep learning, one concept at a time.</span></footer>
   </div>
 </div>
-<nav class="tabbar" id="tabbar" aria-label="Main sections"><button data-view="plan"><i aria-hidden="true">☀</i>Today</button><button data-tab="continue"><i aria-hidden="true">▶</i>Learn</button><button data-view="simulator"><i aria-hidden="true">⌘</i>Lab</button><button data-view="flashcards"><i aria-hidden="true">◈</i>Cards</button><button data-tab="menu" aria-controls="sidebar"><i aria-hidden="true">☰</i>Menu</button></nav>
+<nav class="tabbar" id="tabbar" aria-label="Main sections"><button data-view="plan"><i aria-hidden="true">☀</i>Today</button><button data-tab="continue"><i aria-hidden="true">▶</i>Learn</button><button data-view="simulator"><i aria-hidden="true">⌘</i>Lab</button><button data-view="drill"><i aria-hidden="true">⚡</i>Drill</button><button data-tab="menu" aria-controls="sidebar"><i aria-hidden="true">☰</i>Menu</button></nav>
 <div id="toast" class="toast" aria-live="polite"></div>
 <div id="definition-modal" class="modal-backdrop hidden" role="presentation">
   <div class="definition-panel" role="dialog" aria-modal="true" aria-label="Network term explanation">
@@ -122,6 +126,9 @@
 </script>
 <script type="text/atlas">
 <!--@include modules/final-exam.js-->
+</script>
+<script type="text/atlas">
+<!--@include modules/drill.js-->
 </script>
 <script type="text/atlas">
 <!--@include data/pt-labs.js-->

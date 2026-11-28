@@ -67,8 +67,8 @@ const errors=[];const check=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)err
   check(await pg.evaluate(()=>document.documentElement.classList.contains('t-night')),'Night theme class applied');
   const bg=await pg.evaluate(()=>getComputedStyle(document.body).backgroundColor);check(bg==='rgb(7, 6, 5)','Night background is near-black ('+bg+')');
   check(await pg.isVisible('#tabbar'),'tab bar visible on a phone');
-  await pg.click('#tabbar [data-view="flashcards"]');await pg.waitForTimeout(150);
-  check(await pg.evaluate(()=>document.querySelector('#tabbar [data-view="flashcards"]').classList.contains('active')),'tab bar navigates and highlights');
+  await pg.click('#tabbar [data-view="drill"]');await pg.waitForTimeout(150);
+  check(await pg.evaluate(()=>document.querySelector('#tabbar [data-view="drill"]').classList.contains('active')),'tab bar navigates and highlights');
   await pg.click('#tabbar [data-tab="menu"]');await pg.waitForTimeout(250);
   check(await pg.evaluate(()=>document.getElementById('sidebar').classList.contains('open')),'Menu tab opens the full menu');
   await pg.evaluate(()=>localStorage.setItem('network-atlas-prefs-v6',JSON.stringify({})));await pg.reload();await pg.waitForTimeout(300);

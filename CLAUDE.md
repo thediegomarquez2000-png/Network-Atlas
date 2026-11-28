@@ -21,8 +21,14 @@ The owner, Diego, is building it and also uses it to study for the CCNA. Explain
 | `tests/test_plan.js` | Today plan, the whole subject gate chain n001→n071, Night theme, phone tab bar. |
 | `tests/test_ios.js` | Lab command line behaves like IOS/Packet Tracer; Packet Tracer lab book. |
 | `tests/test_v6.py`, `test_anim.py`, `test_fx.py` | Original v0.7 browser tests (Python Playwright). |
+| `src/modules/drill.js`, `src/styles/drill.css` | Daily drill (v0.9): the Duolingo-style practice section. |
+| `tests/validate_drill.js`, `tests/test_drill.py` | Drill checks: every stop builds a full session at every level, and every exercise accepts its right answer and rejects a wrong one (about 11,500); browser run of a full lesson, leave/resume, speed round, phone layout. |
 
-## Status (v0.8)
+## Status (v0.9)
+
+- v0.9 adds the Daily drill (see below). Everything else is as in v0.8.
+
+### v0.8
 
 - Steps 1–5 of the old "first job" are done: the split build is byte-identical to v0.7 at commit "Split single file…".
 - All 71 CCNA lessons and 6 subject exams exist, written in short plain sentences (a writing rule for new content too).
@@ -45,6 +51,15 @@ The owner, Diego, is building it and also uses it to study for the CCNA. Explain
 9. `window.FX_BANK`: the final-exam question bank. Each `K(id, domain, topic, name, {A:[2], B:[2], C:[2]})` call defines one skill with two questions per form.
 10. **Final exam engine** (`window.ATLAS_FINAL`, `ATLAS_FINAL_TEST`): generators, grading, the timer, results, the skills map and the PDF/Markdown report.
 11. **Main app**: views, mastery gates, lesson loop, come-back checks, dictionary, flashcards, matching game, recap quizzes, subject exams, resources, knowledge graph, search and import/export.
+
+## Daily drill (v0.9, keep these principles)
+
+- **Separate section** (`data-view="drill"`, sidebar and phone tab bar). It can be left at any time; an unfinished lesson is saved and resumed. "Exit drill" goes to Today.
+- **Path = the real lessons.** 71 stops: Unit 0 Foundations (n001–n015), Units 1–5 = the CCNA lessons of each domain in curriculum order. Each of the 50 final-exam skills (47 bank skills + 3 generated) is attached to its most similar lesson in the same domain (tf-idf cosine, computed at load). Glossary terms are attached the same way (4–6 per stop, a term in at most two stops).
+- **Levels:** L1 Learn (recognize: multiple choice, matching pairs, build-the-fact with a first-letter cue) → L2 Practice (exhibits, fill-the-blank multiple choice) → L3 Recall (type the term, the missing word, the IOS command; build the fact with no cue) → Legendary (45 s per question, no hints, 90% first-try).
+- **Spaced repetition:** every term, fact sentence, lesson question, exam question and generator is a card in a Leitner box (1, 2, 4, 8, 16 days). A first-try miss halves the box and is due again in 10 minutes; missed exercises are re-queued up to twice in the session. Look-alike opposites (lowest/highest, inbound/outbound, TCP/UDP…) are used as decoys and as fill-the-blank targets so only precise recall passes.
+- **It reuses the final-exam questions** (Diego's choice). The exam lobby and the AI-tutor report warn about this via `ATLAS_DRILL.seenExamCount()`.
+- Defaults: 60-minute daily goal, exam date 49 days after first use (both editable in the drill sidebar). These are separate from the Today plan's 16/20/24-week schedule.
 
 ## Final exam design (keep these principles)
 
@@ -71,6 +86,7 @@ After unlocking, a **come-back check** is due the next day: 3 questions with no 
   - `network-atlas-virtual-lab-v4…`
   - `network-atlas-final-v1…`
 - `network-atlas-plan-v1…` (Today plan) and `network-atlas-ptbook-v1…` (Packet Tracer lab book) — added in v0.8.
+- `network-atlas-drill-v1…` (Daily drill) — added in v0.9. Cloud sync picks it up automatically (every `network-atlas-*` key syncs).
 - `network-atlas-lab-v3` is legacy.
 
 ## Publishing targets

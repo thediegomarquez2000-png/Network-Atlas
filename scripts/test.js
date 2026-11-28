@@ -2,8 +2,8 @@
 const {spawnSync}=require('child_process'),fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..'),dist=path.join(root,'test-build','test.html'),shots=path.join(root,'shots');
 fs.mkdirSync(shots,{recursive:true});
-const runs=[['node',['tests/validate_bank.js',dist]],['node',['tests/validate_lessons.js',dist]],['node',['tests/test_plan.js',dist,shots]],['node',['tests/test_ios.js',dist,shots]],['node',['tests/test_sync.js',dist,shots]],
-  ...['test_v6','test_anim','test_fx'].map(t=>['python3',['tests/'+t+'.py',dist,shots+'/']])];
+const runs=[['node',['tests/validate_bank.js',dist]],['node',['tests/validate_lessons.js',dist]],['node',['tests/test_plan.js',dist,shots]],['node',['tests/test_ios.js',dist,shots]],['node',['tests/test_sync.js',dist,shots]],['node',['tests/validate_drill.js',dist]],
+  ...['test_v6','test_anim','test_fx','test_drill'].map(t=>['python3',['tests/'+t+'.py',dist,shots+'/']])];
 let bad=0;
 for(const [cmd,args] of runs){
   if(!fs.existsSync(path.join(root,args[0]))){console.log('skip',args[0]);continue;}
